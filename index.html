@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IWB PTY LTD - Fighting E-Waste</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    
+</head>
+<body>
+    
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">IWB <span>PTY LTD</span></a>
+            
+            <input type="checkbox" id="nav-toggle">
+            <label for="nav-toggle" class="hamburger">☰</label>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section id="homepage" class="page-content">
+    
+        <section class="hero">
+            <div class="container">
+                <h1>Fighting e-Waste, Forging a Sustainable Future</h1>
+                <p>Join us in our mission to reduce electronic waste and create a cleaner, greener planet for generations to come.</p>
+                <a href="#about" class="btn">Learn More</a>
+            </div>
+        </section>
+
+        <section class="content-section" id="about">
+            <div class="container">
+                <h2 class="section-title">Our Mission</h2>
+                <div class="columns">
+                    <div class="column">
+                        <h3>The Problem</h3>
+                        <p>Electronic waste is the fastest-growing waste stream in the world, with over 50 million metric tons generated annually. This e-waste contains hazardous materials that can leach into soil and water, posing serious environmental and health risk.</p>
+                        <p>Only 20% of e-waste is formally recycled, with the rest often ending up in landfills or being informally processed in developing countries under dangerous conditions.</p>
+                    </div>
+                    <div class="column">
+                        <h3>Our Solution</h3>
+                        <p>IWB PTY LTD provides comprehensive e-waste management solutions that are environmentally responsible, secure, and compliant with all regulations. We work with businesses and communities to ensure electronic products are properly recycled at the end of their life cycle.</p>
+                        <p>Through innovation and education, we're creating a circular economy for electronics where resources are recovered and reused, reducing the need for raw material extraction.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+    <section id="services-page" class="page-content" style="display: none;">
+               
+                </div>
+            </div>
+        </div>
+    </section>
+   
+
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-menu a, .footer-links a');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+
+                    document.querySelectorAll('.nav-menu a').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Show the appropriate page
+                    const targetPage = this.getAttribute('href').replace('.html', '');
+                    
+                    document.getElementById('homepage').style.display = 'none';
+                    document.getElementById('services-page').style.display = 'none';
+                    document.getElementById('contact-page').style.display = 'none';
+                    
+                    if (targetPage === 'index' || targetPage === 'home') {
+                        document.getElementById('homepage').style.display = 'block';
+                        document.title = 'IWB PTY LTD - Fighting E-Waste';
+                    } else if (targetPage === 'services') {
+                        document.getElementById('services-page').style.display = 'block';
+                        document.title = 'Our Services - IWB PTY LTD';
+                    } else if (targetPage === 'contact') {
+                        document.getElementById('contact-page').style.display = 'block';
+                        document.title = 'Contact Us - IWB PTY LTD';
+                    }
+  
+                    document.getElementById('nav-toggle').checked = false;
+                    
+                    window.scrollTo(0, 0);
+                });
+            });
+            
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Thank you for your message! We will get back to you soon.');
+                    this.reset();
+                });
+            }
+            
+            
+            const learnMoreBtn = document.querySelector('.hero .btn');
+            if (learnMoreBtn) {
+                learnMoreBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.querySelectorAll('.nav-menu a').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    document.querySelector('.nav-menu a[href="index.html"]').classList.add('active');
+                    
+                    document.getElementById('homepage').style.display = 'block';
+                    document.getElementById('services-page').style.display = 'none';
+                    document.getElementById('contact-page').style.display = 'none';
+                    
+                    document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
